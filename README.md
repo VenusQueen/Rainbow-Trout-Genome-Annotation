@@ -67,4 +67,4 @@ This project used course-provided and/or research-associated sequencing and refe
 
 **Tasnim Ansari**  
 M.S. Bioinformatics & Computational Biology, University of Maryland, College Park  
-[GitHub](https://github.com/VenusQueen) · [LinkedIn](https://www.linkedin.com/in/tasnim-ansari-61b356145/)
+[LinkedIn](https://www.linkedin.com/in/tasnim-ansari-61b356145/) · [Research Website](https://venusqueen.github.io/)
