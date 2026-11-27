@@ -25,6 +25,16 @@ The coursework workflow involved:
 
 These steps summarize the project scope; executable commands and parameters have not yet been deposited here.
 
+## Verified source material: Assignment 8 structural variation
+
+The uploaded BIOI610 Assignment 8 documents a **chromosome A17 versus W17** comparison using NUCmer/MUMmer, delta-filter, SyRI, and gnuplot. Its source figure and plotting instructions were inspected. This is a chromosome-level analysis, distinct from the genome annotation workflow discussed above.
+
+- [Recorded command workflow](scripts/run_assignment8_structural_variants.sh)
+- [Source review and methodological cautions](docs/assignment8_source_review.md)
+- [Original gnuplot configuration](plots/Omy17.gp)
+
+**Status:** source commands have been reconstructed and documented, but the analysis has not been rerun. Original SyRI output and count-derivation files are needed to verify structural-variant totals. The README deliberately does not repeat an unverified total.
+
 ## Reported project outputs (verification pending)
 
 Earlier project notes record final merged annotation counts of **51,512 for OmyA17** and **50,172 for OmyW17**. These numbers are included as *working project records*, not independently verified public benchmark results. They will be reconciled against final GFF/GTF files, run logs, and the submitted course report before this repository is made public.
