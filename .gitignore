@@ -1,0 +1,39 @@
+# Large sequencing and assembly data (store externally and document accession IDs)
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.bai
+*.cram
+*.crai
+*.sam
+*.fasta
+*.fasta.gz
+*.fa
+*.fa.gz
+*.fna
+*.fna.gz
+*.2bit
+*.sra
+
+# Large annotation intermediates or binary indices
+*.bt2
+*.bt2l
+*.ht2
+*.ht2l
+*.mmi
+*.h5
+*.hdf5
+
+# HPC, editor, and temporary files
+slurm-*.out
+*.log
+*.tmp
+*.swp
+*.swo
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+.env
+.env.*
