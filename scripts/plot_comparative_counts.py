@@ -21,7 +21,7 @@ def main():
             ax.bar_label(bars, fmt="%d", padding=3)
         ax.set_xticks(x, labels)
         ax.set_ylabel("Feature records")
-        ax.set_title("Recovered " + name + " annotation counts")
+        ax.set_title({"stringtie": "Comparative Transcript and Exon Annotation", "merged": "Comparative Genome Annotation Statistics"}[name])
         ax.set_ylim(0, max(a+w)*1.2)
         ax.legend()
         fig.tight_layout()
