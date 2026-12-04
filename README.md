@@ -1,70 +1,44 @@
-# Comparative Genome Annotation of Rainbow Trout Assemblies
+# Comparative Genomics and Annotation of Rainbow Trout Chromosome 17
 
-**University of Maryland | BIOI610 Genome Annotation**
+**Tasnim Ansari | University of Maryland | BIOI610 Genome Annotation, Fall 2025**
 
-A coursework research project comparing annotation workflows and outputs for two rainbow trout genome assemblies, **OmyA17** and **OmyW17**. The project explored how transcript evidence, homology-based transfer, and ab initio gene prediction contribute to genome annotation.
+Academic portfolio documenting collaborative coursework comparing wild (OmyW17) and domesticated (OmyA17) rainbow trout chromosomes using transcript evidence, gene prediction, homology transfer, functional annotation and comparative genomics.
 
-> **Repository status:** Documentation in progress. This repository currently contains a project overview only. Original scripts, workflow logs, summary tables, and figures will be added after source-file review and sharing-permission checks. It is not yet a fully reproducible pipeline.
+## Selected results
 
-## Research questions
+| Recovered output | OmyA17 | OmyW17 |
+|---|---:|---:|
+| StringTie transcript feature records | 12,579 | 13,240 |
+| StringTie exon feature records | 36,084 | 37,544 |
+| AUGUSTUS gene feature records (specific recovered GFFs) | 116 | 179 |
+| Merged matched annotation feature rows | 45,446 | 50,165 |
+| Merged matched annotation gene feature records | 13,126 | 14,418 |
+| Assignment 2 snoRNA predictions (reported) | 479 | 1,699 |
 
-- How do different annotation strategies contribute gene-model evidence for the two assemblies?
-- How do transcript-supported and transferred annotations differ across assemblies?
-- What quality-control and comparison steps are needed before interpreting differences in annotation counts?
+Counts are documented in the recovered results summaries; they refer to specific files and stages, not unique validated genes or a biological comparison of gene content. Earlier working notes reported different merged totals (51,512 and 50,172); those are not reconciled with the recovered files.
 
-## Computational workflow
+## Workflow and evidence
 
-The coursework workflow involved:
+| Stage | Tools | Documentation |
+|---|---|---|
+| Noncoding RNA | barrnap, MAKER, snoscan, R | [Assignment 2](docs/assignment2_noncoding_rna.md) |
+| RNA-seq and gene prediction | HISAT2, SAMtools, StringTie, AUGUSTUS | [Recovered counts](results/recovered_annotation_counts.tsv), [Transcript results](results/recovery_part2_summary.md) |
+| Homology transfer and transcript mapping | Liftoff, minimap2, AGAT | [Source inventory](docs/bioi610_source_inventory.md) |
+| Protein prediction and similarity search | gffread, GeneMarkS-T, BLAST+ | [Source inventory](docs/bioi610_source_inventory.md) |
+| Functional annotation | BLASTp, ShinyGO | [Classwork 7](docs/classwork7_functional_annotation.md) |
+| Structural variation | MUMmer, SyRI, gnuplot | [Command workflow](scripts/run_assignment8_structural_variants.sh), [Review](docs/assignment8_source_review.md), [Plot configuration](plots/Omy17.gp) |
+| Pangenome graph analysis | PGGB, ODGI, Bandage | [Source inventory](docs/bioi610_source_inventory.md) |
 
-1. **RNA-seq evidence:** Align sequencing reads with HISAT2 and reconstruct transcripts with StringTie.
-2. **Homology-based annotation:** Transfer existing annotations with Liftoff.
-3. **Ab initio prediction:** Evaluate gene predictions with AUGUSTUS and GeneMark-related tools.
-4. **Annotation processing:** Inspect, combine, and format evidence using tools such as AGAT and BLAST+.
-5. **Assembly comparison:** Explore whole-genome relationships and structural differences using MUMmer, SyRI, and ODGI.
-6. **HPC execution:** Manage files and computational jobs in a Linux environment on the University of Maryland's Zaratan cluster.
+## Reference and computing environment
 
-These steps summarize the project scope; executable commands and parameters have not yet been deposited here.
+Recovered reference package: *Oncorhynchus mykiss*, Arlee isolate, USDA_OmykA_1.1, [GCF_013265735.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_013265735.2/), BioProject PRJNA623027. Exact comparison chromosome accessions and read provenance still need confirmation. Coursework used Linux, Conda and SLURM on UMD Zaratan.
 
-## Verified source material: Assignment 8 structural variation
+## Reproducibility and limitations
 
-The uploaded BIOI610 Assignment 8 documents a **chromosome A17 versus W17** comparison using NUCmer/MUMmer, delta-filter, SyRI, and gnuplot. Its source figure and plotting instructions were inspected. This is a chromosome-level analysis, distinct from the genome annotation workflow discussed above.
+This repository is a private, documented portfolio of recovered coursework, not an end-to-end validated pipeline. Raw input files, complete tool versions, selected scripts, original figures and final pangenome and enrichment outputs are not deposited. The historical workflows have not been rerun. Annotation counts cannot alone establish biological copy-number differences, annotation quality or orthology. Original shared materials require permission before redistribution. Individual contributions should be established before public release; other contributors' personal identifiers are excluded from this portfolio summary.
 
-- [Recorded command workflow](scripts/run_assignment8_structural_variants.sh)
-- [Source review and methodological cautions](docs/assignment8_source_review.md)
-- [Original gnuplot configuration](plots/Omy17.gp)
+## Portfolio
 
-**Status:** source commands have been reconstructed and documented, but the analysis has not been rerun. Original SyRI output and count-derivation files are needed to verify structural-variant totals. The README deliberately does not repeat an unverified total.
+**Tasnim Ansari** — M.S. Bioinformatics & Computational Biology, University of Maryland, College Park.
 
-## Reported project outputs (verification pending)
-
-Earlier project notes record final merged annotation counts of **51,512 for OmyA17** and **50,172 for OmyW17**. These numbers are included as *working project records*, not independently verified public benchmark results. They will be reconciled against final GFF/GTF files, run logs, and the submitted course report before this repository is made public.
-
-**Important:** Annotation counts alone do not establish relative biological gene content or annotation quality. Differences may reflect evidence sources, merging criteria, duplicate models, and pipeline settings.
-
-## Tools and skills
-
-- **Alignment and transcriptomics:** HISAT2, StringTie
-- **Gene annotation:** Liftoff, AUGUSTUS, BLAST+, AGAT, GeneMark-related tools
-- **Assembly comparison:** MUMmer, SyRI, ODGI
-- **Computing:** Linux, HPC, shell-based workflows, reproducible file organization
-
-## Planned repository organization
-
-```text
-docs/          # Methods, data provenance, project report, validation notes
-scripts/       # Reviewed, shareable analysis and workflow scripts
-results/       # Non-sensitive summary tables and selected figures
-environment/   # Tool versions and reproducibility instructions
-```
-
-These folders are a proposed structure and are **not yet present**.
-
-## Data provenance and sharing
-
-This project used course-provided and/or research-associated sequencing and reference resources. Exact dataset identifiers, licenses, and redistribution permissions must be confirmed before uploading any underlying data. Large raw sequencing files and potentially restricted materials should not be committed to GitHub.
-
-## Author
-
-**Tasnim Ansari**  
-M.S. Bioinformatics & Computational Biology, University of Maryland, College Park  
-[LinkedIn](https://www.linkedin.com/in/tasnimansari12/) · [Research Website](https://venusqueen.github.io/)
+[Research website](https://venusqueen.github.io/) · [LinkedIn](https://www.linkedin.com/in/tasnimansari12/)
