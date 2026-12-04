@@ -52,3 +52,11 @@ This repository is a private, documented portfolio of recovered coursework, not 
 - [Local validation results](docs/validation_results.md)
 
 Both equivalent local synthetic tests passed; all eight selected feature counts matched recovered files. Full workflow reproduction and public release review remain pending.
+
+## Comparative figures
+
+Vector figures recreated from the recovered counts shown in the supplied comparison images.
+
+![StringTie transcript and exon counts](figures/stringtie_comparison.svg)
+
+![Merged annotation gene and feature row counts](figures/merged_comparison.svg)
