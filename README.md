@@ -42,3 +42,13 @@ This repository is a private, documented portfolio of recovered coursework, not 
 **Tasnim Ansari** — M.S. Bioinformatics & Computational Biology, University of Maryland, College Park.
 
 [Research website](https://venusqueen.github.io/) · [LinkedIn](https://www.linkedin.com/in/tasnimansari12/)
+
+## Validation and reusable analysis
+
+- [Feature counting utility](scripts/count_annotation_features.py)
+- [Synthetic tests](tests/test_count_annotation_features.py)
+- [Comparison plotting script](scripts/plot_comparative_counts.py)
+- [Reproducibility guide](docs/reproducibility.md)
+- [Local validation results](docs/validation_results.md)
+
+Both equivalent local synthetic tests passed; all eight selected feature counts matched recovered files. Full workflow reproduction and public release review remain pending.
