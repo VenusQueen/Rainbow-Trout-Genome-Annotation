@@ -1,62 +1,93 @@
 # Comparative Genomics and Annotation of Rainbow Trout Chromosome 17
 
-**Tasnim Ansari | University of Maryland | BIOI610 Genome Annotation, Fall 2025**
+**Tasnim Ansari | University of Maryland | BIOI610 Genome Annotation | Fall 2025**
 
-Academic portfolio documenting collaborative coursework comparing wild (OmyW17) and domesticated (OmyA17) rainbow trout chromosomes using transcript evidence, gene prediction, homology transfer, functional annotation and comparative genomics.
+## Background
 
-## Selected results
+I explored comparative genome annotation and structural variation in chromosome 17 of wild (OmyW17) and domesticated (OmyA17) rainbow trout (*Oncorhynchus mykiss*) as part of my graduate coursework in Bioinformatics and Computational Biology. This collaborative project brought together RNA-seq analysis, gene prediction, homology-based annotation, functional annotation and pangenome graph analysis.
 
-| Annotation output | OmyA17 | OmyW17 |
-|---|---:|---:|
-| StringTie transcript feature records | 12,579 | 13,240 |
-| StringTie exon feature records | 36,084 | 37,544 |
-| AUGUSTUS gene feature records (specific recovered GFFs) | 116 | 179 |
-| Merged matched annotation feature rows | 45,446 | 50,165 |
-| Merged matched annotation gene feature records | 13,126 | 14,418 |
-| Assignment 2 snoRNA predictions (reported) | 479 | 1,699 |
+My interest in this project is how different sources of computational evidence can be integrated to characterize genomic features, and how annotation methods influence the interpretation of differences between assemblies.
 
-Counts are documented in the computational results summaries; they refer to specific files and stages, not unique validated genes or a biological comparison of gene content. Earlier working notes reported different merged totals (51,512 and 50,172); those are not reconciled with the source annotation files.
+## Objectives
 
-## Workflow and evidence
+- Compare transcript and gene-model annotations across the two chromosomes.
+- Examine noncoding RNA predictions and their genomic distributions.
+- Integrate transcript evidence, gene prediction and homology-based annotation.
+- Explore structural variation through sequence alignment and graph-based approaches.
 
-| Stage | Tools | Documentation |
+## Computational methodology
+
+| Analysis | Tools | Methods and results |
 |---|---|---|
-| Noncoding RNA | barrnap, MAKER, snoscan, R | [Assignment 2](docs/assignment2_noncoding_rna.md) |
-| RNA-seq and gene prediction | HISAT2, SAMtools, StringTie, AUGUSTUS | [Annotation counts](results/recovered_annotation_counts.tsv), [Transcript results](results/recovery_part2_summary.md) |
-| Homology transfer and transcript mapping | Liftoff, minimap2, AGAT | [Source inventory](docs/bioi610_source_inventory.md) |
-| Protein prediction and similarity search | gffread, GeneMarkS-T, BLAST+ | [Source inventory](docs/bioi610_source_inventory.md) |
-| Functional annotation | BLASTp, ShinyGO | [Classwork 7](docs/classwork7_functional_annotation.md) |
-| Structural variation | MUMmer, SyRI, gnuplot | [Command workflow](scripts/run_assignment8_structural_variants.sh), [Review](docs/assignment8_source_review.md), [Plot configuration](plots/Omy17.gp) |
-| Pangenome graph analysis | PGGB, ODGI, Bandage | [Source inventory](docs/bioi610_source_inventory.md) |
+| Noncoding RNA annotation | barrnap, MAKER, snoscan, R | [Noncoding RNA analysis](docs/assignment2_noncoding_rna.md) |
+| RNA-seq alignment and transcript assembly | HISAT2, SAMtools, StringTie | [Transcriptomic results](results/recovery_part2_summary.md) |
+| Gene prediction | AUGUSTUS | [Annotation statistics](results/recovered_annotation_counts.tsv) |
+| Homology transfer and transcript mapping | Liftoff, minimap2, AGAT | [Workflow documentation](docs/bioi610_source_inventory.md) |
+| Protein prediction and similarity search | gffread, GeneMarkS-T, BLAST+ | [Workflow documentation](docs/bioi610_source_inventory.md) |
+| Functional annotation and enrichment | BLASTp, ShinyGO | [Functional annotation](docs/classwork7_functional_annotation.md) |
+| Structural variation | MUMmer, SyRI, gnuplot | [Analysis commands](scripts/run_assignment8_structural_variants.sh), [Methods and limitations](docs/assignment8_source_review.md) |
+| Pangenome analysis | PGGB, ODGI, Bandage | [Graph workflow documentation](docs/bioi610_source_inventory.md) |
 
-## Reference and computing environment
+## Results
 
-Reference package: *Oncorhynchus mykiss*, Arlee isolate, USDA_OmykA_1.1, [GCF_013265735.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_013265735.2/), BioProject PRJNA623027. Exact comparison chromosome accessions and read provenance still need confirmation. Coursework used Linux, Conda and SLURM on UMD Zaratan.
+| Annotation metric | OmyA17 (domesticated) | OmyW17 (wild) |
+|---|---:|---:|
+| StringTie transcript records | 12,579 | 13,240 |
+| StringTie exon records | 36,084 | 37,544 |
+| AUGUSTUS gene records | 116 | 179 |
+| Merged matched annotation feature rows | 45,446 | 50,165 |
+| Merged matched annotation gene records | 13,126 | 14,418 |
+| snoRNA predictions (reported in Assignment 2) | 479 | 1,699 |
 
-## Reproducibility and limitations
+The values refer to specific annotation files and workflow stages. They are feature counts rather than estimates of unique, experimentally validated genes.
 
-This repository is a private, documented portfolio of comparative genomics coursework, not an end-to-end validated pipeline. Raw input files, complete tool versions, selected scripts, original figures and final pangenome and enrichment outputs are not deposited. The historical workflows have not been rerun. Annotation counts cannot alone establish biological copy-number differences, annotation quality or orthology. Original shared materials require permission before redistribution. Individual contributions should be established before public release; other contributors' personal identifiers are excluded from this portfolio summary.
-
-## Portfolio
-
-**Tasnim Ansari** — M.S. Bioinformatics & Computational Biology, University of Maryland, College Park.
-
-[Research website](https://venusqueen.github.io/) · [LinkedIn](https://www.linkedin.com/in/tasnimansari12/)
-
-## Validation and reusable analysis
-
-- [Feature counting utility](scripts/count_annotation_features.py)
-- [Synthetic tests](tests/test_count_annotation_features.py)
-- [Comparison plotting script](scripts/plot_comparative_counts.py)
-- [Reproducibility guide](docs/reproducibility.md)
-- [Local validation results](docs/validation_results.md)
-
-Both equivalent local synthetic tests passed; all eight selected feature counts matched source annotation files. Full workflow reproduction and public release review remain pending.
-
-## Comparative figures
-
-Comparative figures summarize feature counts from the original annotation outputs.
+### Transcript assembly
 
 ![StringTie transcript and exon counts](figures/stringtie_comparison.svg)
 
+*Figure 1. Comparison of transcript and exon feature counts in the StringTie annotation outputs for OmyA17 and OmyW17.*
+
+### Integrated genome annotation
+
 ![Merged annotation gene and feature row counts](figures/merged_comparison.svg)
+
+*Figure 2. Gene-feature records and total feature rows in the merged matched annotation files.*
+
+## Discussion
+
+The OmyW17 outputs contain more transcript, exon and merged annotation records than the corresponding OmyA17 outputs. The noncoding RNA analysis also reported more predicted snoRNAs in OmyW17.
+
+These differences are interesting, but I would not interpret annotation counts alone as evidence of biological copy-number differences. Assembly fragmentation, sequence divergence, evidence availability and annotation parameters can influence the number of predicted features. Additional sequence-level comparisons, read-depth evidence and independent annotation validation would be needed to distinguish these explanations.
+
+## Data and computational environment
+
+- Organism: *Oncorhynchus mykiss*
+- Reference package: USDA_OmykA_1.1 (Arlee isolate), [GCF_013265735.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_013265735.2/)
+- Reference BioProject: PRJNA623027
+- Computing environment: UMD Zaratan HPC, Linux, Conda and SLURM
+
+The reference accession identifies the reference package used in the coursework documentation; the exact accessions of both comparison chromosomes and RNA-seq read identifiers remain to be confirmed.
+
+## Reproducibility
+
+This portfolio includes supplementary analysis utilities and documentation prepared after the original coursework:
+
+- [Annotation feature counting](scripts/count_annotation_features.py)
+- [Comparative visualization](scripts/plot_comparative_counts.py)
+- [Unit tests](tests/test_count_annotation_features.py)
+- [Reproducibility guide](docs/reproducibility.md)
+- [Validation results](docs/validation_results.md)
+
+Two equivalent local synthetic tests passed, and eight selected annotation counts matched the source files. The complete historical workflow has not been rerun. Earlier working notes reported different merged totals (51,512 and 50,172), which remain to be reconciled with the specific files summarized here. Full enrichment and pangenome outputs, raw inputs and complete software versions are not included.
+
+## Project context
+
+Collaborative graduate coursework, BIOI610, University of Maryland. This repository is my academic portfolio presentation of the project, rather than a claim of sole authorship. Shared source materials are excluded pending redistribution permission and individual contribution review.
+
+## About me
+
+**Tasnim Ansari**  
+M.S. Bioinformatics & Computational Biology  
+University of Maryland, College Park
+
+[Research website](https://venusqueen.github.io/) · [LinkedIn](https://www.linkedin.com/in/tasnimansari12/)
