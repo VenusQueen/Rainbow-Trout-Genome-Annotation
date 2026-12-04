@@ -1,4 +1,4 @@
-# Recovered BIOI610 outputs — second batch
+# Transcriptomic and Protein Annotation Results
 
 Counts directly computed from supplied archive, not an independent pipeline rerun.
 
@@ -18,5 +18,5 @@ GTF counts use exact third-column feature labels; FASTA counts use header lines.
 ## Reference provenance
 The supplied NCBI dataset catalog and summary identify rainbow trout (Oncorhynchus mykiss), Arlee isolate, assembly USDA_OmykA_1.1, RefSeq GCF_013265735.2, annotation release 101, BioProject PRJNA623027, BioSample SAMN14537335. Reference link: https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_013265735.2/ . This identifies the recovered reference package, not necessarily both comparison chromosome assemblies.
 
-## Additional recovered material
+## Additional source material
 The archive includes A17/W17 annotation-support TSVs, structure summaries, a SLURM script, Assignment 8 DOCX and PDF, and salmon enrichment identifiers. Support tables have BLAST-like fields and additional columns; their exact schema and provenance require review before interpretation. Raw files, reports, figures and collaborator-specific paths are not redistributed here. Individual contributions and permissions remain to be established. No end-to-end rerun performed.
